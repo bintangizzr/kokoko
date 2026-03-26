@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Bintang Izzra Wahyudi — Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --teal:        #3a9e8f;
+            --teal-light:  #5bbdad;
+            --blue:        #4a7fcb;
+            --mint:        #a8ddd6;
+            --grad:        linear-gradient(135deg, #4a7fcb 0%, #3a9e8f 100%);
+            --grad-soft:   linear-gradient(135deg, #dceefb 0%, #d4f0eb 100%);
+            --bg:          #ffffff;
+            --bg-off:      #f7fafb;
+            --bg-card:     #ffffff;
+            --bg-nav:      rgba(255,255,255,0.85);
+            --bg-nav-s:    rgba(255,255,255,0.96);
+            --bg-drawer:   #ffffff;
+            --border:      #dde4ed;
+            --border-soft: #eef2f6;
+            --text:        #1e2d3d;
+            --text-muted:  #5a6880;
+            --text-faint:  #94a3b8;
+            --shadow-sm:   0 2px 8px rgba(58,158,143,0.08);
+            --shadow-md:   0 8px 30px rgba(58,158,143,0.12);
+            --shadow-lg:   0 20px 60px rgba(58,158,143,0.18);
+            --hero-bg:     linear-gradient(160deg,#eaf4fb 0%,#d8f5f0 50%,#f0f8ff 100%);
+            --exp-meta-bg: #f7fafb;
+            --toggle-bg:   #e2e8f0;
+            --toggle-knob: #ffffff;
+            --radius-sm:   10px;
+            --radius-md:   16px;
+            --radius-lg:   24px;
+            --radius-xl:   32px;
+            --nav-h:       72px;
+            --transition:  0.3s cubic-bezier(0.4,0,0.2,1);
+        }
+        [data-theme="dark"] {
+            --bg:          #0f1923;
+            --bg-off:      #151f2b;
+            --bg-card:     #1a2535;
+            --bg-nav:      rgba(15,25,35,0.85);
+            --bg-nav-s:    rgba(15,25,35,0.97);
+            --bg-drawer:   #1a2535;
+            --border:      #253347;
+            --border-soft: #1e2d3d;
+            --text:        #e2eaf4;
+            --text-muted:  #8fa5be;
+            --text-faint:  #4d6480;
+            --shadow-sm:   0 2px 8px rgba(0,0,0,0.3);
+            --shadow-md:   0 8px 30px rgba(0,0,0,0.4);
+            --shadow-lg:   0 20px 60px rgba(0,0,0,0.5);
+            --hero-bg:     linear-gradient(160deg,#0f1f2e 0%,#0d1f1c 50%,#101a28 100%);
+            --exp-meta-bg: #151f2b;
+            --toggle-bg:   #253347;
+            --toggle-knob: #3a9e8f;
+            --grad-soft:   linear-gradient(135deg, rgba(74,127,203,0.18) 0%, rgba(58,158,143,0.18) 100%);
+        }
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior:smooth; font-size:16px; }
+        body {
+            font-family:'Plus Jakarta Sans',sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            overflow-x: hidden;
+            line-height: 1.6;
+            transition: background var(--transition), color var(--transition);
+        }
+        img { max-width:100%; display:block; }
+        a { text-decoration:none; color:inherit; }
+        ul { list-style:none; }
+        section { scroll-margin-top: var(--nav-h); }
+        .container { max-width:1140px; margin:0 auto; padding:0 24px; }
+        .section-pad { padding:96px 0; }
+        .bg-off   { background: var(--bg-off); }
+        .bg-white { background: var(--bg); }
+        .section-header { text-align:center; margin-bottom:56px; }
+        .section-label {
+            display:inline-block; font-size:0.78rem; font-weight:700;
+            letter-spacing:0.12em; text-transform:uppercase; color:var(--teal);
+            background:rgba(58,158,143,0.12); padding:5px 14px; border-radius:50px; margin-bottom:14px;
+        }
+        .section-title {
+            font-family:'DM Serif Display',serif;
+            font-size:clamp(2rem,4vw,2.8rem); color:var(--text); line-height:1.2;
+        }
+        .section-title span {
+            background:var(--grad); -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent; background-clip:text;
+        }
+        .section-divider { width:48px; height:3px; background:var(--grad); border-radius:99px; margin:16px auto 0; }
+
+        /* ── Navbar ── */
+        .navbar {
+            position:fixed; top:0; left:0; right:0; height:var(--nav-h); z-index:1000;
+            background:var(--bg-nav); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+            border-bottom:1px solid transparent; transition:background var(--transition), border-color var(--transition), box-shadow var(--transition);
+        }
+        .navbar.scrolled { border-bottom-color:var(--border); box-shadow:var(--shadow-sm); background:var(--bg-nav-s); }
+        .nav-inner {
+            height:100%; display:flex; align-items:center; justify-content:space-between;
+            width:100%; padding:0 32px;
+        }
+        .nav-logo { display:flex; align-items:center; gap:10px; }
+        .nav-logo-img { width:38px; height:38px; border-radius:50%; object-fit:cover; border:2px solid var(--teal-light); }
+        .nav-logo-text {
+            font-weight:800; font-size:1rem; letter-spacing:0.04em;
+            background:var(--grad); -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent; background-clip:text;
+        }
+        .nav-links { display:flex; gap:2px; align-items:center; }
+        .nav-link {
+            padding:8px 11px; font-size:0.82rem; font-weight:600; white-space:nowrap;
+            color:var(--text-muted); border-radius:var(--radius-sm); transition:var(--transition);
+        }
+        .nav-link:hover, .nav-link.active { color:var(--teal); background:rgba(58,158,143,0.1); }
+        .nav-controls { display:flex; align-items:center; gap:8px; }
+
+        /* Language Toggle — same style as dark mode toggle */
+        .lang-toggle-wrap {
+            display:flex; align-items:center; gap:6px; flex-shrink:0;
+        }
+        .lang-label {
+            font-size:0.72rem; font-weight:800; letter-spacing:0.06em;
+            color:var(--text-faint); transition:color var(--transition); user-select:none;
+        }
+        .lang-label.active { color:var(--teal); }
+        .lang-toggle {
+            width:44px; height:24px; border-radius:99px; border:none;
+            background:var(--toggle-bg); cursor:pointer; position:relative;
+            transition:background var(--transition); flex-shrink:0;
+        }
+        .lang-toggle::after {
+            content:''; position:absolute; top:3px; left:3px;
+            width:18px; height:18px; border-radius:50%;
+            background:var(--grad);
+            box-shadow:0 1px 5px rgba(58,158,143,0.45);
+            transition:transform var(--transition);
+        }
+        .lang-toggle.en::after { transform:translateX(20px); }
+
+        /* Theme toggle */
+        .theme-toggle {
+            width:44px; height:24px; border-radius:99px; border:none;
+            background:var(--toggle-bg); cursor:pointer; position:relative;
+            transition:background var(--transition); flex-shrink:0;
+        }
+        .theme-toggle::after {
+            content:''; position:absolute; top:3px; left:3px;
+            width:18px; height:18px; border-radius:50%;
+            background:var(--toggle-knob);
+            transition:transform var(--transition), background var(--transition);
+        }
+        [data-theme="dark"] .theme-toggle::after { transform:translateX(20px); }
+        .theme-toggle-wrap {
+            display:flex; align-items:center; gap:6px;
+            font-size:0.8rem; font-weight:600; color:var(--text-muted);
+        }
+        .theme-icon { font-size:0.85rem; color:var(--text-muted); transition:var(--transition); }
+
+        /* Download CV button */
+        .btn-cv {
+            display:inline-flex; align-items:center; gap:7px;
+            padding:8px 18px; border-radius:50px; font-weight:700;
+            font-size:0.82rem; background:var(--grad); color:white;
+            border:none; cursor:pointer; transition:var(--transition);
+            font-family:'Plus Jakarta Sans',sans-serif;
+            box-shadow:0 3px 12px rgba(58,158,143,0.25);
+            white-space:nowrap;
+        }
+        .btn-cv:hover { transform:translateY(-2px); box-shadow:0 6px 20px rgba(58,158,143,0.4); }
+        .btn-cv i { font-size:0.78rem; }
+
+        .nav-hamburger {
+            display:none; flex-direction:column; gap:5px; cursor:pointer;
+            padding:6px; border-radius:8px; transition:var(--transition);
+            background:none; border:none;
+        }
+        .nav-hamburger:hover { background:var(--border-soft); }
+        .nav-hamburger span {
+            display:block; width:22px; height:2px;
+            background:var(--text); border-radius:99px; transition:var(--transition);
+        }
+        .nav-hamburger.open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+        .nav-hamburger.open span:nth-child(2) { opacity:0; transform:scaleX(0); }
+        .nav-hamburger.open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+
+        .nav-drawer {
+            display:none; position:fixed; top:var(--nav-h); left:0; right:0;
+            background:var(--bg-drawer); border-bottom:1px solid var(--border);
+            box-shadow:var(--shadow-md); padding:16px 24px 24px; z-index:999;
+            flex-direction:column; gap:4px;
+            transition:background var(--transition);
+        }
+        .nav-drawer.open { display:flex; }
+        .nav-drawer .nav-link { padding:12px 16px; font-size:1rem; border-radius:var(--radius-sm); }
+        .nav-drawer-footer {
+            display:flex; align-items:center; justify-content:space-between;
+            padding-top:16px; margin-top:8px; border-top:1px solid var(--border);
+            flex-wrap:wrap; gap:10px;
+        }
+
+        /* ── Hero ── */
+        #home {
+            min-height:100vh; display:flex; align-items:center; justify-content:center;
+            position:relative; overflow:hidden; padding-top:var(--nav-h);
+        }
+        .hero-bg { position:absolute; inset:0; background:var(--hero-bg); z-index:0; transition:background var(--transition); }
+        .hero-blob { position:absolute; border-radius:50%; filter:blur(70px); opacity:0.45; pointer-events:none; }
+        .hero-blob-1 { width:500px; height:500px; background:radial-gradient(circle,#a8ddd6 0%,transparent 70%); top:-100px; right:-100px; }
+        .hero-blob-2 { width:400px; height:400px; background:radial-gradient(circle,#cce4f7 0%,transparent 70%); bottom:-80px; left:-80px; }
+        .hero-blob-3 { width:300px; height:300px; background:radial-gradient(circle,#b3e8df 0%,transparent 70%); top:50%; left:40%; transform:translateY(-50%); }
+        [data-theme="dark"] .hero-blob-1 { background:radial-gradient(circle,rgba(58,158,143,0.4) 0%,transparent 70%); }
+        [data-theme="dark"] .hero-blob-2 { background:radial-gradient(circle,rgba(74,127,203,0.35) 0%,transparent 70%); }
+        [data-theme="dark"] .hero-blob-3 { background:radial-gradient(circle,rgba(58,158,143,0.3) 0%,transparent 70%); }
+        .hero-inner {
+            position:relative; z-index:1; text-align:center;
+            max-width:720px; padding:48px 24px; animation:heroFadeUp 0.9s ease both;
+        }
+        .hero-greeting {
+            font-size:clamp(2.4rem,6vw,4rem); font-family:'DM Serif Display',serif;
+            color:var(--text); line-height:1.1; margin-bottom:16px;
+        }
+        .hero-greeting em {
+            font-style:italic; background:var(--grad);
+            -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+        }
+        .hero-name { font-size:clamp(1rem,2.5vw,1.25rem); font-weight:600; color:var(--text-muted); margin-bottom:10px; letter-spacing:0.02em; }
+        .hero-tagline {
+            display:inline-block; font-size:clamp(0.9rem,2vw,1rem); font-weight:500;
+            color:var(--teal); background:rgba(58,158,143,0.12); padding:6px 18px;
+            border-radius:50px; margin-bottom:36px;
+        }
+        .hero-cta-row { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+        .btn {
+            display:inline-flex; align-items:center; gap:8px; padding:13px 28px;
+            border-radius:50px; font-weight:700; font-size:0.9rem;
+            transition:var(--transition); cursor:pointer; border:none;
+            font-family:'Plus Jakarta Sans',sans-serif;
+        }
+        .btn-primary { background:var(--grad); color:white; box-shadow:0 4px 20px rgba(58,158,143,0.3); }
+        .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 28px rgba(58,158,143,0.4); }
+        .btn-outline { background:var(--bg-card); color:var(--teal); border:2px solid var(--teal-light); }
+        .btn-outline:hover { background:rgba(58,158,143,0.08); transform:translateY(-2px); }
+        .hero-scroll {
+            position:absolute; bottom:32px; left:50%; transform:translateX(-50%); z-index:1;
+            display:flex; flex-direction:column; align-items:center; gap:6px;
+            color:var(--text-faint); font-size:0.75rem; font-weight:600;
+            letter-spacing:0.08em; text-transform:uppercase;
+            animation:scrollBounce 2s ease-in-out infinite;
+        }
+
+        /* ── About ── */
+        .about-grid { display:grid; grid-template-columns:340px 1fr; gap:64px; align-items:center; }
+        .about-photo-wrap { position:relative; }
+        .about-photo-card { border-radius:var(--radius-xl); overflow:hidden; box-shadow:var(--shadow-lg); }
+        .about-photo-card img { width:100%; height:420px; object-fit:cover; display:block; }
+        .about-photo-accent { position:absolute; width:120px; height:120px; border-radius:var(--radius-md); background:var(--grad); opacity:0.15; bottom:-24px; right:-24px; z-index:-1; }
+        .about-photo-accent-2 { position:absolute; width:80px; height:80px; border-radius:var(--radius-sm); border:3px solid var(--mint); top:-16px; left:-16px; z-index:-1; }
+        .about-name { font-family:'DM Serif Display',serif; font-size:1.8rem; color:var(--text); margin-bottom:12px; }
+        .about-desc { font-size:1rem; color:var(--text-muted); line-height:1.8; margin-bottom:28px; }
+        .about-contacts { display:flex; flex-direction:column; gap:10px; }
+        .contact-row { display:flex; align-items:center; gap:12px; font-size:0.92rem; color:var(--text-muted); }
+        .contact-icon {
+            width:36px; height:36px; border-radius:10px; background:var(--grad-soft);
+            display:flex; align-items:center; justify-content:center;
+            color:var(--teal); font-size:0.85rem; flex-shrink:0;
+        }
+
+        /* ── Skills ── */
+        .skills-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
+        .skill-card {
+            background:var(--bg-card); border-radius:var(--radius-lg); padding:24px 28px;
+            box-shadow:var(--shadow-sm); border:1px solid var(--border-soft); transition:var(--transition);
+        }
+        .skill-card:hover { box-shadow:var(--shadow-md); transform:translateY(-3px); border-color:var(--mint); }
+        .skill-card-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
+        .skill-card-name { font-size:1rem; font-weight:700; color:var(--text); display:flex; align-items:center; gap:10px; }
+        .skill-icon { width:34px; height:34px; border-radius:9px; background:var(--grad-soft); display:flex; align-items:center; justify-content:center; font-size:0.9rem; color:var(--teal); }
+        .skill-pct { font-size:0.85rem; font-weight:800; color:var(--teal); }
+        .skill-bar-track { height:8px; background:var(--border-soft); border-radius:99px; overflow:hidden; }
+        .skill-bar-fill { height:100%; border-radius:99px; background:var(--grad); width:0; transition:width 1.4s cubic-bezier(0.4,0,0.2,1); }
+
+        /* ── Kompetensi ── */
+        .komp-tabs-nav { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:36px; }
+        .komp-tab-btn {
+            padding:10px 22px; font-size:0.88rem; font-weight:700; color:var(--text-muted);
+            background:var(--bg-card); border:2px solid var(--border); border-radius:50px;
+            cursor:pointer; transition:var(--transition); font-family:'Plus Jakarta Sans',sans-serif;
+        }
+        .komp-tab-btn:hover { border-color:var(--teal-light); color:var(--teal); }
+        .komp-tab-btn.active { background:var(--grad); border-color:transparent; color:white; box-shadow:0 4px 16px rgba(58,158,143,0.25); }
+        .komp-tab-pane { display:none; }
+        .komp-tab-pane.active { display:block; animation:fadeIn 0.4s ease; }
+        .komp-pane-inner { background:var(--bg-card); border-radius:var(--radius-xl); padding:36px; box-shadow:var(--shadow-md); border:1px solid var(--border); }
+        .komp-pane-desc h3 { font-family:'DM Serif Display',serif; font-size:1.6rem; color:var(--text); margin-bottom:10px; }
+        .komp-pane-desc p { font-size:0.95rem; color:var(--text-muted); line-height:1.8; margin-bottom:28px; }
+        .komp-gallery { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:16px; }
+        .komp-gallery-img { width:100%; height:200px; object-fit:cover; border-radius:var(--radius-md); cursor:pointer; transition:var(--transition); border:2px solid var(--border); }
+        .komp-gallery-img:hover { transform:scale(1.03) translateY(-4px); box-shadow:var(--shadow-md); border-color:var(--teal-light); }
+
+        /* ── Experience ── */
+        .exp-card { background:var(--bg-card); border-radius:var(--radius-xl); box-shadow:var(--shadow-md); overflow:hidden; border:1px solid var(--border); }
+        .exp-card-header { padding:32px 36px 24px; display:flex; align-items:center; gap:24px; border-bottom:1px solid var(--border-soft); }
+        .exp-logo-wrap { width:80px; height:80px; border-radius:var(--radius-md); overflow:hidden; border:1px solid var(--border); flex-shrink:0; }
+        .exp-logo-wrap img { width:100%; height:100%; object-fit:cover; }
+        .exp-title { font-family:'DM Serif Display',serif; font-size:1.5rem; color:var(--text); margin-bottom:4px; }
+        .exp-sub { font-size:0.88rem; color:var(--text-faint); font-weight:600; }
+        .exp-meta-row { padding:20px 36px; display:flex; flex-wrap:wrap; gap:20px; background:var(--exp-meta-bg); border-bottom:1px solid var(--border-soft); }
+        .exp-meta-item { display:flex; align-items:center; gap:8px; font-size:0.88rem; color:var(--text-muted); }
+        .exp-meta-item i { color:var(--teal); }
+        .exp-meta-item strong { color:var(--text); }
+        .exp-tabs-nav { display:flex; border-bottom:1px solid var(--border); padding:0 36px; background:var(--bg-card); }
+        .exp-tab-btn {
+            padding:16px 20px; font-size:0.88rem; font-weight:700; color:var(--text-faint);
+            border:none; background:none; cursor:pointer; border-bottom:3px solid transparent;
+            margin-bottom:-1px; transition:var(--transition); letter-spacing:0.02em;
+            font-family:'Plus Jakarta Sans',sans-serif;
+        }
+        .exp-tab-btn:hover, .exp-tab-btn.active { color:var(--teal); }
+        .exp-tab-btn.active { border-bottom-color:var(--teal); }
+        .exp-tab-pane { display:none; padding:32px 36px; }
+        .exp-tab-pane.active { display:block; animation:fadeIn 0.4s ease; }
+        .exp-overview-text { color:var(--text-muted); line-height:1.8; font-size:.95rem; }
+        .exp-overview-text strong { color:var(--text); }
+        .exp-activities ul { display:flex; flex-direction:column; gap:12px; }
+        .exp-activities li { display:flex; align-items:flex-start; gap:12px; font-size:0.95rem; color:var(--text-muted); line-height:1.6; }
+        .exp-activities li::before { content:''; width:7px; height:7px; border-radius:50%; background:var(--grad); margin-top:8px; flex-shrink:0; }
+
+        /* ── Sertifikat ── */
+        .cert-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:24px; }
+        .cert-card { background:var(--bg-card); border-radius:var(--radius-lg); overflow:hidden; box-shadow:var(--shadow-sm); border:1px solid var(--border-soft); transition:var(--transition); }
+        .cert-card:hover { box-shadow:var(--shadow-md); transform:translateY(-5px); border-color:var(--mint); }
+        .cert-card-img-wrap { overflow:hidden; height:200px; }
+        .cert-card-img-wrap img { width:100%; height:100%; object-fit:cover; cursor:pointer; transition:var(--transition); }
+        .cert-card:hover .cert-card-img-wrap img { transform:scale(1.05); }
+        .cert-card-body { padding:18px 20px; }
+        .cert-card-title { font-weight:700; font-size:0.95rem; color:var(--text); margin-bottom:6px; line-height:1.4; }
+        .cert-card-org { font-size:0.82rem; font-weight:700; color:var(--teal); margin-bottom:2px; }
+        .cert-card-year { font-size:0.78rem; color:var(--text-faint); font-weight:600; }
+
+        /* ── Footer ── */
+        .footer { background:#0f1923; padding:20px 0; }
+        .footer-inner { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding:0 32px; }
+        .footer-brand .nav-logo-text { font-size:0.95rem; }
+        .footer-copy { font-size:0.78rem; color:#4d6480; margin-top:3px; }
+        .footer-socials { display:flex; gap:8px; }
+        .footer-social-link {
+            width:34px; height:34px; border-radius:50%; background:rgba(255,255,255,0.06);
+            display:flex; align-items:center; justify-content:center; color:#4d6480;
+            font-size:0.95rem; transition:var(--transition); border:1px solid rgba(255,255,255,0.08);
+        }
+        .footer-social-link:hover { background:var(--grad); color:white; border-color:transparent; transform:translateY(-2px); }
+
+        /* ── Modal ── */
+        .modal-overlay { display:none; position:fixed; inset:0; z-index:2000; background:rgba(0,0,0,0.9); align-items:center; justify-content:center; padding:24px; }
+        .modal-overlay.open { display:flex; animation:fadeIn 0.3s ease; }
+        .modal-box { position:relative; max-width:90vw; max-height:90vh; animation:modalZoom 0.3s ease; }
+        .modal-box img { max-width:100%; max-height:80vh; object-fit:contain; border-radius:var(--radius-md); }
+        .modal-close { position:absolute; top:-44px; right:0; width:38px; height:38px; border-radius:50%; background:rgba(255,255,255,0.15); border:none; color:white; font-size:1.2rem; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:var(--transition); }
+        .modal-close:hover { background:rgba(255,255,255,0.3); }
+        .modal-caption { color:rgba(255,255,255,0.7); text-align:center; font-size:0.88rem; margin-top:12px; line-height:1.5; }
+
+        /* Language transition */
+        [data-i18n] { transition: opacity 0.2s ease; }
+        .lang-switching [data-i18n] { opacity: 0; }
+
+        /* ── Animations ── */
+        @keyframes heroFadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+        @keyframes fadeIn     { from{opacity:0} to{opacity:1} }
+        @keyframes modalZoom  { from{opacity:0;transform:scale(0.85)} to{opacity:1;transform:scale(1)} }
+        @keyframes scrollBounce {
+            0%,100%{transform:translateX(-50%) translateY(0)}
+            50%    {transform:translateX(-50%) translateY(6px)}
+        }
+        .reveal { opacity:0; transform:translateY(24px); transition:opacity 0.65s ease,transform 0.65s ease; }
+        .reveal.visible { opacity:1; transform:translateY(0); }
+
+        /* ── Responsive ── */
+        @media (max-width:1024px) {
+            .btn-cv span { display:none; }
+            .btn-cv { padding:8px 12px; }
+        }
+        @media (max-width:900px) {
+            .about-grid { grid-template-columns:1fr; gap:40px; text-align:center; }
+            .about-photo-wrap { max-width:320px; margin:0 auto; }
+            .about-contacts { align-items:center; }
+            .skills-grid { grid-template-columns:1fr; }
+            .exp-card-header { flex-direction:column; align-items:flex-start; gap:16px; }
+        }
+        @media (max-width:768px) {
+            :root { --nav-h:64px; }
+            .nav-links { display:none; }
+            .nav-hamburger { display:flex; }
+            /* FIX 4: Hide from top navbar on mobile */
+            .btn-cv { display:none; }
+            .nav-controls .lang-toggle-wrap { display:none; }
+            /* FIX 4: Always show in drawer footer */
+            .nav-drawer-footer .btn-cv { display:inline-flex !important; }
+            .nav-drawer-footer .lang-toggle-wrap { display:flex !important; }
+            .section-pad { padding:64px 0; }
+            .exp-meta-row { padding:16px 24px; }
+            .exp-tabs-nav { padding:0 24px; overflow-x:auto; }
+            .exp-tab-pane { padding:24px; }
+            .exp-card-header { padding:24px; }
+            .komp-pane-inner { padding:24px; }
+            /* FIX 3: Documentation gallery 2 columns */
+            .komp-gallery { grid-template-columns:1fr 1fr; gap:10px; }
+            /* FIX 2: Certificate grid 2 columns */
+            .cert-grid { grid-template-columns:1fr 1fr; gap:14px; }
+            .cert-card-img-wrap { height:130px; }
+            .cert-card-body { padding:12px 14px; }
+            .cert-card-title { font-size:0.8rem; }
+            /* FIX 1: Hero top gap fix */
+            .hero-inner { padding:20px 24px 48px; }
+        }
+        @media (max-width:480px) {
+            .hero-cta-row { flex-direction:column; align-items:center; }
+            .komp-gallery { grid-template-columns:1fr 1fr; gap:8px; }
+            .komp-gallery-img { height:140px; }
+            .cert-grid { grid-template-columns:1fr 1fr; gap:10px; }
+            .skills-grid { grid-template-columns:1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+    <div class="nav-inner">
+        <a href="#home" class="nav-logo">
+            <img src="./assets/img/bintangWEB.webp" alt="Logo Bintang" class="nav-logo-img">
+            <span class="nav-logo-text">BINTANG IZZRA</span>
+        </a>
+        <div class="nav-links" id="navLinks">
+            <a href="#home"       class="nav-link active" data-i18n="nav.home">Beranda</a>
+            <a href="#about"      class="nav-link" data-i18n="nav.about">Tentang Saya</a>
+            <a href="#skills"     class="nav-link" data-i18n="nav.skills">Keahlian</a>
+            <a href="#kompetensi" class="nav-link" data-i18n="nav.competency">Kompetensi</a>
+            <a href="#experience" class="nav-link" data-i18n="nav.experience">Pengalaman</a>
+            <a href="#sertifikat" class="nav-link" data-i18n="nav.certificates">Sertifikat</a>
+        </div>
+        <div class="nav-controls">
+            <!-- Language Toggle (circle slider style) -->
+            <div class="lang-toggle-wrap" id="langToggleWrap">
+                <span class="lang-label active" id="labelID">ID</span>
+                <button class="lang-toggle" id="langToggle" aria-label="Switch language"></button>
+                <span class="lang-label" id="labelEN">EN</span>
+            </div>
+            <!-- Download CV button -->
+            <a href="./assets/CV/hitam dan putih modern cv resume riwayat hidup (2).pdf" download="Muhammad_Bintang_CV.pdf" class="btn-cv" id="btnDownloadCV">
+                <i class="fas fa-download"></i>
+                <span data-i18n="nav.downloadCV">Download CV</span>
+            </a>
+            <!-- Dark/Light toggle -->
+            <div class="theme-toggle-wrap">
+                <i class="fas fa-sun theme-icon"></i>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode"></button>
+                <i class="fas fa-moon theme-icon"></i>
+            </div>
+            <!-- Hamburger (mobile) -->
+            <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<!-- Mobile Drawer -->
+<nav class="nav-drawer" id="navDrawer">
+    <a href="#home"       class="nav-link" data-i18n="nav.home">Beranda</a>
+    <a href="#about"      class="nav-link" data-i18n="nav.about">Tentang Saya</a>
+    <a href="#skills"     class="nav-link" data-i18n="nav.skills">Keahlian</a>
+    <a href="#kompetensi" class="nav-link" data-i18n="nav.competency">Kompetensi</a>
+    <a href="#experience" class="nav-link" data-i18n="nav.experience">Pengalaman</a>
+    <a href="#sertifikat" class="nav-link" data-i18n="nav.certificates">Sertifikat</a>
+    <div class="nav-drawer-footer">
+        <a href="./assets/CV/hitam dan putih modern cv resume riwayat hidup (2).pdf" download="Muhammad_Bintang_CV.pdf" class="btn-cv" style="display:inline-flex;">
+            <i class="fas fa-download"></i>
+            <span data-i18n="nav.downloadCV">Download CV</span>
+        </a>
+        <div style="display:flex;align-items:center;gap:12px;">
+            <!-- Language toggle mobile -->
+            <div class="lang-toggle-wrap" id="langToggleWrapMobile" style="display:flex;">
+                <span class="lang-label active" id="labelIDm">ID</span>
+                <button class="lang-toggle" id="langToggleMobile" aria-label="Switch language"></button>
+                <span class="lang-label" id="labelENm">EN</span>
+            </div>
+            <div class="theme-toggle-wrap">
+                <i class="fas fa-sun theme-icon"></i>
+                <button class="theme-toggle" id="themeToggleMobile" aria-label="Toggle dark mode"></button>
+                <i class="fas fa-moon theme-icon"></i>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-blob hero-blob-1"></div>
+    <div class="hero-blob hero-blob-2"></div>
+    <div class="hero-blob hero-blob-3"></div>
+    <div class="hero-inner">
+        <h1 class="hero-greeting" data-i18n-html="hero.greeting">Halo, Selamat<br><em>Datang!</em></h1>
+        <p class="hero-name">Muhammad Bintang Izzra Wahyudi</p>
+        <span class="hero-tagline">Network &amp; Electronics Junior</span>
+        <div class="hero-cta-row">
+            <a href="#about" class="btn btn-primary"><i class="fas fa-user"></i> <span data-i18n="hero.aboutBtn">Tentang Saya</span></a>
+            <a href="./assets/CV/hitam dan putih modern cv resume riwayat hidup (2).pdf" download="Muhammad_Bintang_CV.pdf" class="btn btn-outline"><i class="fas fa-download"></i> <span data-i18n="nav.downloadCV">Download CV</span></a>
+        </div>
+    </div>
+    <div class="hero-scroll"><span data-i18n="hero.scroll">Scroll</span><i class="fas fa-chevron-down"></i></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section-pad bg-off">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label" data-i18n="about.label">Tentang Saya</span>
+            <h2 class="section-title" data-i18n-html="about.title">Kenalan <span>dengan saya</span></h2>
+            <div class="section-divider"></div>
+        </div>
+        <div class="about-grid reveal">
+            <div class="about-photo-wrap">
+                <div class="about-photo-card">
+                    <img src="./assets/img/tentangbintang.png" alt="Muhammad Bintang Izzra Wahyudi">
+                </div>
+                <div class="about-photo-accent"></div>
+                <div class="about-photo-accent-2"></div>
+            </div>
+            <div class="about-text">
+                <h3 class="about-name">Muhammad Bintang Izzra Wahyudi</h3>
+                <p class="about-desc" data-i18n="about.desc">Halo! Saya adalah siswa SMK jurusan Teknik Komputer dan Jaringan (TKJ) dengan minat kuat di bidang jaringan komputer, administrasi sistem jaringan, dan proyek elektronika. Saya sangat tertarik dalam memecahkan masalah teknis dan menciptakan solusi yang efisien. Saat ini saya terus mengembangkan keterampilan di bidang teknologi informasi dan Internet of Things (IoT).</p>
+                <div class="about-contacts">
+                    <div class="contact-row">
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                        <span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="a5d2c4cddcd0c1ccc7cccbd1c4cbc297959ce5c2c8c4ccc98bc6cac8">[email&#160;protected]</a></span>
+                    </div>
+                    <div class="contact-row">
+                        <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                        <span>+62 857-1554-1306</span>
+                    </div>
+                    <div class="contact-row">
+                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <span data-i18n="about.location">Bogor, Jawa Barat, Indonesia</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="section-pad bg-white">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label" data-i18n="skills.label">Keahlian</span>
+            <h2 class="section-title" data-i18n-html="skills.title">Keahlian <span>Teknis Saya</span></h2>
+            <div class="section-divider"></div>
+        </div>
+        <div class="skills-grid reveal">
+            <div class="skill-card">
+                <div class="skill-card-top">
+                    <span class="skill-card-name"><span class="skill-icon"><i class="fas fa-network-wired"></i></span>Mikrotik</span>
+                    <span class="skill-pct">90%</span>
+                </div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" data-pct="90"></div></div>
+            </div>
+            <div class="skill-card">
+                <div class="skill-card-top">
+                    <span class="skill-card-name"><span class="skill-icon"><i class="fas fa-wifi"></i></span><span data-i18n="skills.fiber">Fiber Optik</span></span>
+                    <span class="skill-pct">70%</span>
+                </div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" data-pct="70"></div></div>
+            </div>
+            <div class="skill-card">
+                <div class="skill-card-top">
+                    <span class="skill-card-name"><span class="skill-icon"><i class="fas fa-microchip"></i></span><span data-i18n="skills.electronics">Elektronika</span></span>
+                    <span class="skill-pct">85%</span>
+                </div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" data-pct="85"></div></div>
+            </div>
+            <div class="skill-card">
+                <div class="skill-card-top">
+                    <span class="skill-card-name"><span class="skill-icon"><i class="fas fa-server"></i></span><span data-i18n="skills.server">Server</span></span>
+                    <span class="skill-pct">75%</span>
+                </div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" data-pct="75"></div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- KOMPETENSI -->
+<section id="kompetensi" class="section-pad bg-off">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label" data-i18n="comp.label">Kompetensi</span>
+            <h2 class="section-title" data-i18n-html="comp.title">Detail <span>Kompetensi</span></h2>
+            <div class="section-divider"></div>
+        </div>
+        <div class="komp-tabs-nav reveal">
+            <button class="komp-tab-btn active" data-target="kompMikrotik">Mikrotik</button>
+            <button class="komp-tab-btn" data-target="kompFiber" data-i18n="comp.tab.fiber">Fiber Optik</button>
+            <button class="komp-tab-btn" data-target="kompElektro" data-i18n="comp.tab.electronics">Elektronika</button>
+            <button class="komp-tab-btn" data-target="kompServer" data-i18n="comp.tab.server">Server</button>
+        </div>
+        <div class="komp-tab-pane active" id="kompMikrotik">
+            <div class="komp-pane-inner">
+                <div class="komp-pane-desc">
+                    <h3 data-i18n="comp.mikrotik.title">Konfigurasi Mikrotik</h3>
+                    <p data-i18n="comp.mikrotik.desc">Pengalaman dalam konfigurasi router Mikrotik, setup hotspot, VLAN, firewall, dan manajemen bandwidth untuk jaringan enterprise.</p>
+                </div>
+                <div class="komp-gallery">
+                    <img src="./assets/img/mikrotik1.jpg" alt="Konfigurasi dasar router mikrotik menggunakan Winbox" class="komp-gallery-img clickable-img">
+                    <img src="./assets/img/mikrotik2.jpg" alt="Konfigurasi VLAN pada switch Cisco" class="komp-gallery-img clickable-img">
+                </div>
+            </div>
+        </div>
+        <div class="komp-tab-pane" id="kompFiber">
+            <div class="komp-pane-inner">
+                <div class="komp-pane-desc">
+                    <h3 data-i18n="comp.fiber.title">Instalasi Fiber Optik</h3>
+                    <p data-i18n="comp.fiber.desc">Keahlian dalam splicing fiber optik, instalasi kabel FO, pengukuran OTDR, dan troubleshooting jaringan fiber optik.</p>
+                </div>
+                <div class="komp-gallery">
+                    <img src="./assets/img/FO1.jpg" alt="Splicing kabel fiber optik menggunakan fusion splicer" class="komp-gallery-img clickable-img">
+                    <img src="./assets/img/FO2.jpg" alt="Pengupasan kabel distribusi 12 core" class="komp-gallery-img clickable-img">
+                    <img src="./assets/img/FO3.jpg" alt="Pengupasan kabel pigtail" class="komp-gallery-img clickable-img">
+                </div>
+            </div>
+        </div>
+        <div class="komp-tab-pane" id="kompElektro">
+            <div class="komp-pane-inner">
+                <div class="komp-pane-desc">
+                    <h3 data-i18n="comp.electronics.title">Elektronika &amp; Hardware</h3>
+                    <p data-i18n="comp.electronics.desc">Keahlian dalam pemrograman mikrokontroller dan pengembangan sistem IoT untuk proyek elektronika.</p>
+                </div>
+                <div class="komp-gallery">
+                    <img src="./assets/img/elektro5.jpg" alt="Sistem Komunikasi Nirkabel NRF24L01 untuk Remote Control dengan ESP32" class="komp-gallery-img clickable-img">
+                    <img src="./assets/img/electro3.jpg" alt="Project drone DIY menggunakan ESP32" class="komp-gallery-img clickable-img">
+                    <img src="./assets/img/electro4.jpg" alt="Alat monitoring penggunaan listrik" class="komp-gallery-img clickable-img">
+                </div>
+            </div>
+        </div>
+        <div class="komp-tab-pane" id="kompServer">
+            <div class="komp-pane-inner">
+                <div class="komp-pane-desc">
+                    <h3 data-i18n="comp.server.title">Manajemen Server</h3>
+                    <p data-i18n="comp.server.desc">Pengalaman dalam setup dan maintenance server Linux/Windows, virtualisasi, monitoring sistem, dan backup data.</p>
+                </div>
+                <div class="komp-gallery">
+                    <img src="./assets/img/server1.jpg" alt="Instalasi dan konfigurasi linux server Debian 12" class="komp-gallery-img clickable-img">
+                    <img src="./assets/img/server2.jpg" alt="Konfigurasi Windows Server untuk persiapan LKS ITNSA" class="komp-gallery-img clickable-img">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="section-pad bg-white">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label" data-i18n="exp.label">Pengalaman</span>
+            <h2 class="section-title" data-i18n-html="exp.title">Praktik Kerja <span>Lapangan</span></h2>
+            <div class="section-divider"></div>
+        </div>
+        <div class="exp-card reveal">
+            <div class="exp-card-header">
+                <div class="exp-logo-wrap">
+                    <img src="./assets/img/PT-Solusi-Bangun-Indonesia.jpg" alt="Logo PT SBI">
+                </div>
+                <div>
+                    <h3 class="exp-title">PT Solusi Bangun Indonesia Tbk</h3>
+                    <span class="exp-sub" data-i18n="exp.sub">IT Dept. — Management &amp; Operation Support (MOS)</span>
+                </div>
+            </div>
+            <div class="exp-meta-row">
+                <div class="exp-meta-item"><i class="fas fa-calendar-alt"></i><span><strong data-i18n="exp.period.label">Periode:</strong> <span data-i18n="exp.period.value">03 Nov 2025 – 31 Jan 2026</span></span></div>
+                <div class="exp-meta-item"><i class="fas fa-map-marker-alt"></i><span><strong data-i18n="exp.location.label">Lokasi:</strong> Narogong, Kab. Bogor, Jawa Barat</span></div>
+                <div class="exp-meta-item"><i class="fas fa-industry"></i><span><strong data-i18n="exp.products.label">Produk:</strong> <span data-i18n="exp.products.value">Semen Dynamix, Beton Siap Pakai, Agregat</span></span></div>
+            </div>
+            <div class="exp-tabs-nav">
+                <button class="exp-tab-btn active" data-target="expOverview">PT SBI</button>
+                <button class="exp-tab-btn" data-target="expKegiatan" data-i18n="exp.tab.activities">Kegiatan</button>
+                <button class="exp-tab-btn" data-target="expDokumentasi" data-i18n="exp.tab.docs">Dokumentasi</button>
+            </div>
+            <div class="exp-tab-pane active" id="expOverview">
+                <p class="exp-overview-text" data-i18n-html="exp.overview">PT Solusi Bangun Indonesia Tbk (SBI) adalah perusahaan terkemuka dalam industri bahan bangunan di Indonesia. Dengan merek dagang <strong>Dynamix</strong>, SBI memproduksi semen berkualitas tinggi serta menyediakan solusi konstruksi terintegrasi termasuk beton siap pakai dan agregat. Departemen IT tempat saya PKL berperan penting dalam mendukung operasional seluruh fasilitas pabrik.</p>
+            </div>
+            <div class="exp-tab-pane" id="expKegiatan">
+                <div class="exp-activities">
+                    <ul id="activitiesList">
+                        <li data-i18n="exp.activity.1">Instalasi Windows 11 beserta aplikasi dan software standar perusahaan pada PC dan laptop.</li>
+                        <li data-i18n="exp.activity.2">Melakukan pemeliharaan/perawatan hardware dan software, troubleshooting berbagai permasalahan teknis.</li>
+                        <li data-i18n="exp.activity.3">Pemasangan access point di beberapa gedung pabrik untuk perluasan jaringan Wi-Fi.</li>
+                        <li data-i18n="exp.activity.4">Pemeliharaan dan perawatan printer serta mesin fotokopi di area kantor.</li>
+                        <li data-i18n="exp.activity.5">Setup ruang meeting termasuk perangkat audio-visual dan konektivitas jaringan.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="exp-tab-pane" id="expDokumentasi">
+                <div class="komp-gallery">
+                    <img src="./assets/img/dok1.jpeg" alt="Melakukan perawatan mesin fotocopy" class="komp-gallery-img clickable-img">
+                    <img src="./assets/img/dok2.jpeg" alt="Mempelajari cara mengupas kabel fiber optik" class="komp-gallery-img clickable-img">
+                    <img src="./assets/img/dok3.jpeg" alt="Pemasangan perangkat switch di area pabrik" class="komp-gallery-img clickable-img">
+                    <img src="./assets/img/dok4.jpeg" alt="Pemasangan access point" class="komp-gallery-img clickable-img">
+                    <img src="./assets/img/dok5.jpeg" alt="install Windows 11 pada perangkat laptop dan PC" class="komp-gallery-img clickable-img">
+                    <img src="./assets/img/dok6.jpeg" alt="Pemeliharaan hardware dan troubleshooting" class="komp-gallery-img clickable-img">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SERTIFIKAT -->
+<section id="sertifikat" class="section-pad bg-off">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label" data-i18n="cert.label">Sertifikat</span>
+            <h2 class="section-title" data-i18n-html="cert.title">Pencapaian &amp; <span>Sertifikat</span></h2>
+            <div class="section-divider"></div>
+        </div>
+        <div class="cert-grid reveal">
+            <div class="cert-card">
+                <div class="cert-card-img-wrap"><img src="./assets/setifikat/serti1.jpg" alt="Sertifikat Belajar Jaringan Komputer Dari Dasar" class="clickable-img"></div>
+                <div class="cert-card-body">
+                    <p class="cert-card-title" data-i18n="cert.1.title">Belajar Jaringan Komputer Dari Dasar</p>
+                    <p class="cert-card-org">ID-Networkers</p>
+                    <p class="cert-card-year">2025</p>
+                </div>
+            </div>
+            <div class="cert-card">
+                <div class="cert-card-img-wrap"><img src="./assets/setifikat/serti2.jpg" alt="Sertifikat Mikrotik Dasar" class="clickable-img"></div>
+                <div class="cert-card-body">
+                    <p class="cert-card-title" data-i18n="cert.2.title">Mikrotik Dasar</p>
+                    <p class="cert-card-org">ID-Networkers</p>
+                    <p class="cert-card-year">2024</p>
+                </div>
+            </div>
+            <div class="cert-card">
+                <div class="cert-card-img-wrap"><img src="./assets/setifikat/serti3.jpg" alt="Sertifikat Internet TCP/IP" class="clickable-img"></div>
+                <div class="cert-card-body">
+                    <p class="cert-card-title" data-i18n="cert.3.title">Internet TCP/IP</p>
+                    <p class="cert-card-org">Andi Academy</p>
+                    <p class="cert-card-year">2024</p>
+                </div>
+            </div>
+            <div class="cert-card">
+                <div class="cert-card-img-wrap"><img src="./assets/setifikat/serti4.jpg" alt="Sertifikat Belajar Linux Dari Nol Sampai Bisa Hosting Website" class="clickable-img"></div>
+                <div class="cert-card-body">
+                    <p class="cert-card-title" data-i18n="cert.4.title">Belajar Linux Dari Nol Sampai Bisa Hosting Website</p>
+                    <p class="cert-card-org">ID-Networkers</p>
+                    <p class="cert-card-year">2025</p>
+                </div>
+            </div>
+            <div class="cert-card">
+                <div class="cert-card-img-wrap"><img src="./assets/setifikat/Serti5.jpg" alt="Sertifikat Peserta Olimpiade Jaringan Mikrotik Tingkat Nasional" class="clickable-img"></div>
+                <div class="cert-card-body">
+                    <p class="cert-card-title" data-i18n="cert.5.title">Peserta Olimpiade Jaringan Mikrotik Tingkat Nasional</p>
+                    <p class="cert-card-org">Citraweb</p>
+                    <p class="cert-card-year">2025</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <span class="nav-logo-text">BINTANG IZZRA</span>
+            <p class="footer-copy">© 2025 Muhammad Bintang Izzra Wahyudi</p>
+        </div>
+        <div class="footer-socials">
+            <a href="https://github.com/bintangizzr" target="_blank" class="footer-social-link" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://www.instagram.com/bintangizzr/" target="_blank" class="footer-social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+    </div>
+</footer>
+
+<!-- IMAGE MODAL -->
+<div class="modal-overlay" id="imageModal">
+    <div class="modal-box">
+        <button class="modal-close" id="modalClose" aria-label="Tutup"><i class="fas fa-times"></i></button>
+        <img id="modalImg" src="" alt="">
+        <p class="modal-caption" id="modalCaption"></p>
+    </div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+(function () {
+    const html = document.documentElement;
+
+    /* ══════════════════════════════════════
+       TRANSLATIONS
+    ══════════════════════════════════════ */
+    const translations = {
+        id: {
+            'nav.home':         'Beranda',
+            'nav.about':        'Tentang Saya',
+            'nav.skills':       'Keahlian',
+            'nav.competency':   'Kompetensi',
+            'nav.experience':   'Pengalaman',
+            'nav.certificates': 'Sertifikat',
+            'nav.downloadCV':   'Download CV',
+
+            'hero.greeting':    'Halo, Selamat<br><em>Datang!</em>',
+            'hero.aboutBtn':    'Tentang Saya',
+            'hero.scroll':      'Scroll',
+
+            'about.label':      'Tentang Saya',
+            'about.title':      'Kenalan <span>dengan saya</span>',
+            'about.desc':       'Halo! Saya adalah siswa SMK jurusan Teknik Komputer dan Jaringan (TKJ) dengan minat kuat di bidang jaringan komputer, administrasi sistem jaringan, dan proyek elektronika. Saya sangat tertarik dalam memecahkan masalah teknis dan menciptakan solusi yang efisien. Saat ini saya terus mengembangkan keterampilan di bidang teknologi informasi dan Internet of Things (IoT).',
+            'about.location':   'Bogor, Jawa Barat, Indonesia',
+
+            'skills.label':     'Keahlian',
+            'skills.title':     'Keahlian <span>Teknis Saya</span>',
+            'skills.fiber':     'Fiber Optik',
+            'skills.electronics': 'Elektronika',
+            'skills.server':    'Server',
+
+            'comp.label':       'Kompetensi',
+            'comp.title':       'Detail <span>Kompetensi</span>',
+            'comp.tab.fiber':   'Fiber Optik',
+            'comp.tab.electronics': 'Elektronika',
+            'comp.tab.server':  'Server',
+            'comp.mikrotik.title': 'Konfigurasi Mikrotik',
+            'comp.mikrotik.desc':  'Pengalaman dalam konfigurasi router Mikrotik, setup hotspot, VLAN, firewall, dan manajemen bandwidth untuk jaringan enterprise.',
+            'comp.fiber.title': 'Instalasi Fiber Optik',
+            'comp.fiber.desc':  'Keahlian dalam splicing fiber optik, instalasi kabel FO, pengukuran OTDR, dan troubleshooting jaringan fiber optik.',
+            'comp.electronics.title': 'Elektronika & Hardware',
+            'comp.electronics.desc':  'Keahlian dalam pemrograman mikrokontroller dan pengembangan sistem IoT untuk proyek elektronika.',
+            'comp.server.title': 'Manajemen Server',
+            'comp.server.desc':  'Pengalaman dalam setup dan maintenance server Linux/Windows, virtualisasi, monitoring sistem, dan backup data.',
+
+            'exp.label':        'Pengalaman',
+            'exp.title':        'Praktik Kerja <span>Lapangan</span>',
+            'exp.sub':          'IT Dept. — Management & Operation Support (MOS)',
+            'exp.period.label': 'Periode:',
+            'exp.period.value': '03 Nov 2025 – 31 Jan 2026',
+            'exp.location.label': 'Lokasi:',
+            'exp.products.label': 'Produk:',
+            'exp.products.value': 'Semen Dynamix, Beton Siap Pakai, Agregat',
+            'exp.tab.activities': 'Kegiatan',
+            'exp.tab.docs':     'Dokumentasi',
+            'exp.overview':     'PT Solusi Bangun Indonesia Tbk (SBI) adalah perusahaan terkemuka dalam industri bahan bangunan di Indonesia. Dengan merek dagang <strong>Dynamix</strong>, SBI memproduksi semen berkualitas tinggi serta menyediakan solusi konstruksi terintegrasi termasuk beton siap pakai dan agregat. Departemen IT tempat saya PKL berperan penting dalam mendukung operasional seluruh fasilitas pabrik.',
+            'exp.activity.1':   'Instalasi Windows 11 beserta aplikasi dan software standar perusahaan pada PC dan laptop.',
+            'exp.activity.2':   'Melakukan pemeliharaan/perawatan hardware dan software, troubleshooting berbagai permasalahan teknis.',
+            'exp.activity.3':   'Pemasangan access point di beberapa gedung pabrik untuk perluasan jaringan Wi-Fi.',
+            'exp.activity.4':   'Pemeliharaan dan perawatan printer serta mesin fotokopi di area kantor.',
+            'exp.activity.5':   'Setup ruang meeting termasuk perangkat audio-visual dan konektivitas jaringan.',
+
+            'cert.label':       'Sertifikat',
+            'cert.title':       'Pencapaian & <span>Sertifikat</span>',
+            'cert.1.title':     'Belajar Jaringan Komputer Dari Dasar',
+            'cert.2.title':     'Mikrotik Dasar',
+            'cert.3.title':     'Internet TCP/IP',
+            'cert.4.title':     'Belajar Linux Dari Nol Sampai Bisa Hosting Website',
+            'cert.5.title':     'Peserta Olimpiade Jaringan Mikrotik Tingkat Nasional',
+        },
+        en: {
+            'nav.home':         'Home',
+            'nav.about':        'About Me',
+            'nav.skills':       'Skills',
+            'nav.competency':   'Competency',
+            'nav.experience':   'Experience',
+            'nav.certificates': 'Certificates',
+            'nav.downloadCV':   'Download CV',
+
+            'hero.greeting':    'Hello, Welcome<br><em>Aboard!</em>',
+            'hero.aboutBtn':    'About Me',
+            'hero.scroll':      'Scroll',
+
+            'about.label':      'About Me',
+            'about.title':      'Get to know <span>me</span>',
+            'about.desc':       'Hi! I am a vocational high school student majoring in Computer and Network Engineering (TKJ) with a strong interest in computer networking, network system administration, and electronics projects. I am passionate about solving technical problems and creating efficient solutions. I am continuously developing my skills in information technology and the Internet of Things (IoT).',
+            'about.location':   'Bogor, West Java, Indonesia',
+
+            'skills.label':     'Skills',
+            'skills.title':     'My <span>Technical Skills</span>',
+            'skills.fiber':     'Fiber Optic',
+            'skills.electronics': 'Electronics',
+            'skills.server':    'Server',
+
+            'comp.label':       'Competency',
+            'comp.title':       'Competency <span>Details</span>',
+            'comp.tab.fiber':   'Fiber Optic',
+            'comp.tab.electronics': 'Electronics',
+            'comp.tab.server':  'Server',
+            'comp.mikrotik.title': 'Mikrotik Configuration',
+            'comp.mikrotik.desc':  'Experience in Mikrotik router configuration, hotspot setup, VLAN, firewall, and bandwidth management for enterprise networks.',
+            'comp.fiber.title': 'Fiber Optic Installation',
+            'comp.fiber.desc':  'Proficiency in fiber optic splicing, FO cable installation, OTDR measurement, and fiber optic network troubleshooting.',
+            'comp.electronics.title': 'Electronics & Hardware',
+            'comp.electronics.desc':  'Expertise in microcontroller programming and IoT system development for electronics projects.',
+            'comp.server.title': 'Server Management',
+            'comp.server.desc':  'Experience in setting up and maintaining Linux/Windows servers, virtualization, system monitoring, and data backup.',
+
+            'exp.label':        'Experience',
+            'exp.title':        'Industrial <span>Internship</span>',
+            'exp.sub':          'IT Dept. — Management & Operation Support (MOS)',
+            'exp.period.label': 'Period:',
+            'exp.period.value': '03 Nov 2025 – 31 Jan 2026',
+            'exp.location.label': 'Location:',
+            'exp.products.label': 'Products:',
+            'exp.products.value': 'Dynamix Cement, Ready-Mix Concrete, Aggregate',
+            'exp.tab.activities': 'Activities',
+            'exp.tab.docs':     'Documentation',
+            'exp.overview':     'PT Solusi Bangun Indonesia Tbk (SBI) is a leading company in Indonesia\'s building materials industry. Under the <strong>Dynamix</strong> brand, SBI produces high-quality cement and provides integrated construction solutions including ready-mix concrete and aggregate. The IT Department where I completed my internship plays a vital role in supporting operations across all plant facilities.',
+            'exp.activity.1':   'Installation of Windows 11 along with company-standard applications and software on PCs and laptops.',
+            'exp.activity.2':   'Performing hardware and software maintenance, troubleshooting various technical issues.',
+            'exp.activity.3':   'Installing access points in several factory buildings to expand the Wi-Fi network coverage.',
+            'exp.activity.4':   'Maintenance and servicing of printers and photocopiers in the office area.',
+            'exp.activity.5':   'Setting up meeting rooms including audio-visual equipment and network connectivity.',
+
+            'cert.label':       'Certificates',
+            'cert.title':       'Achievements & <span>Certificates</span>',
+            'cert.1.title':     'Computer Networking From Scratch',
+            'cert.2.title':     'Mikrotik Fundamentals',
+            'cert.3.title':     'Internet TCP/IP',
+            'cert.4.title':     'Linux From Zero to Website Hosting',
+            'cert.5.title':     'National Mikrotik Network Olympiad Participant',
+        }
+    };
+
+    /* ══════════════════════════════════════
+       LANGUAGE SYSTEM
+    ══════════════════════════════════════ */
+    const LANG_KEY = 'bintang-lang';
+
+    function detectLang() {
+        const saved = localStorage.getItem(LANG_KEY);
+        if (saved) return saved;
+        const browserLang = navigator.language || navigator.userLanguage || 'id';
+        return browserLang.toLowerCase().startsWith('id') ? 'id' : 'en';
+    }
+
+    function applyLang(lang) {
+        const t = translations[lang];
+        if (!t) return;
+
+        // Fade transition
+        document.body.classList.add('lang-switching');
+
+        setTimeout(() => {
+            // Update html lang attribute
+            html.setAttribute('lang', lang);
+
+            // Update all data-i18n elements
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.dataset.i18n;
+                if (t[key] !== undefined) el.textContent = t[key];
+            });
+
+            // Update all data-i18n-html elements (allows HTML tags)
+            document.querySelectorAll('[data-i18n-html]').forEach(el => {
+                const key = el.dataset.i18nHtml;
+                if (t[key] !== undefined) el.innerHTML = t[key];
+            });
+
+            // Update page title
+            document.title = lang === 'en'
+                ? 'Muhammad Bintang Izzra Wahyudi — Portfolio'
+                : 'Muhammad Bintang Izzra Wahyudi — Portofolio';
+
+            // Update lang toggle visual state (circle slider)
+            const currentLang = lang;
+            ['langToggle','langToggleMobile'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.toggle('en', currentLang === 'en');
+            });
+            // Update label highlights
+            ['labelID','labelIDm'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.toggle('active', currentLang === 'id');
+            });
+            ['labelEN','labelENm'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.toggle('active', currentLang === 'en');
+            });
+
+            localStorage.setItem(LANG_KEY, lang);
+            document.body.classList.remove('lang-switching');
+        }, 150);
+    }
+
+    // Init language
+    const initLang = detectLang();
+    applyLang(initLang);
+
+    // Attach listeners to lang toggle buttons (circle slider)
+    function toggleLang() {
+        const cur = localStorage.getItem(LANG_KEY) || detectLang();
+        applyLang(cur === 'id' ? 'en' : 'id');
+    }
+    ['langToggle','langToggleMobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', toggleLang);
+    });
+
+    /* ══════════════════════════════════════
+       DARK / LIGHT MODE
+    ══════════════════════════════════════ */
+    const THEME_KEY = 'bintang-theme';
+    const toggles   = [document.getElementById('themeToggle'), document.getElementById('themeToggleMobile')];
+
+    function applyTheme(theme) {
+        html.setAttribute('data-theme', theme);
+        localStorage.setItem(THEME_KEY, theme);
+    }
+
+    const saved = localStorage.getItem(THEME_KEY) || 'light';
+    applyTheme(saved);
+
+    toggles.forEach(btn => {
+        if (!btn) return;
+        btn.addEventListener('click', () => {
+            const current = html.getAttribute('data-theme');
+            applyTheme(current === 'dark' ? 'light' : 'dark');
+        });
+    });
+
+    /* ══════════════════════════════════════
+       NAVBAR SCROLL
+    ══════════════════════════════════════ */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        navbar.classList.toggle('scrolled', window.scrollY > 20);
+        updateActiveLink();
+    }, { passive: true });
+
+    /* ══════════════════════════════════════
+       ACTIVE NAV LINK
+    ══════════════════════════════════════ */
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks  = document.querySelectorAll('.nav-link');
+    function updateActiveLink() {
+        let current = '';
+        sections.forEach(s => {
+            if (window.scrollY >= s.offsetTop - 100) current = s.id;
+        });
+        navLinks.forEach(l => {
+            l.classList.toggle('active', l.getAttribute('href') === '#' + current);
+        });
+    }
+
+    /* ══════════════════════════════════════
+       HAMBURGER
+    ══════════════════════════════════════ */
+    const hamburger = document.getElementById('hamburger');
+    const drawer    = document.getElementById('navDrawer');
+    hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('open');
+        drawer.classList.toggle('open');
+    });
+    drawer.querySelectorAll('.nav-link').forEach(l => {
+        l.addEventListener('click', () => {
+            hamburger.classList.remove('open');
+            drawer.classList.remove('open');
+        });
+    });
+
+    /* ══════════════════════════════════════
+       TAB SYSTEM
+    ══════════════════════════════════════ */
+    function initTabs(navSel, paneSel) {
+        document.querySelectorAll(navSel + ' button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const target = btn.dataset.target;
+                if (!target) return; // skip buttons without data-target (e.g. lang/theme toggles)
+                const root   = btn.closest('.container, .exp-card');
+                btn.closest(navSel).querySelectorAll('button').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                root.querySelectorAll(paneSel).forEach(p => p.classList.remove('active'));
+                const pane = document.getElementById(target);
+                if (pane) pane.classList.add('active');
+            });
+        });
+    }
+    initTabs('.exp-tabs-nav',  '.exp-tab-pane');
+    initTabs('.komp-tabs-nav', '.komp-tab-pane');
+
+    /* ══════════════════════════════════════
+       SKILL BARS
+    ══════════════════════════════════════ */
+    const skillObs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            if (e.isIntersecting) {
+                e.target.style.width = e.target.dataset.pct + '%';
+                skillObs.unobserve(e.target);
+            }
+        });
+    }, { threshold: 0.3 });
+    document.querySelectorAll('.skill-bar-fill').forEach(b => skillObs.observe(b));
+
+    /* ══════════════════════════════════════
+       REVEAL ON SCROLL
+    ══════════════════════════════════════ */
+    const revealObs = new IntersectionObserver(entries => {
+        entries.forEach((e, i) => {
+            if (e.isIntersecting) {
+                e.target.style.transitionDelay = (i % 3) * 0.1 + 's';
+                e.target.classList.add('visible');
+                revealObs.unobserve(e.target);
+            }
+        });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(r => revealObs.observe(r));
+
+    /* ══════════════════════════════════════
+       IMAGE MODAL
+    ══════════════════════════════════════ */
+    const modal      = document.getElementById('imageModal');
+    const modalImg   = document.getElementById('modalImg');
+    const modalCap   = document.getElementById('modalCaption');
+    const modalClose = document.getElementById('modalClose');
+
+    document.querySelectorAll('.clickable-img').forEach(img => {
+        img.addEventListener('click', () => {
+            modalImg.src         = img.src;
+            modalImg.alt         = img.alt;
+            modalCap.textContent = img.alt;
+            modal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        });
+    });
+    function closeModal() {
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
+    }
+    modalClose.addEventListener('click', closeModal);
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+})();
+</script>
+</body>
+</html>
